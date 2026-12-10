@@ -47,4 +47,70 @@ class Solution {
         
     }
 }
+3.missing number
+brute force:
+for(int i=0;i<=n;i++){
+boolean found="false";
+for(int j=0;j<n;j++){
+if(nums[j]==i){
+found=="true"
+break;
+}
+}
+if(!found){
+return i;
+}
+}
+return -1;
+better:
+class Solution {
+    public int missingNumber(int[] nums) {
+     boolean[] present=new boolean[nums.length+1];
+     for(int i=0;i<nums.length;i++){
+        present[nums[i]]=true;
+     }
+     for(int i=0;i<=nums.length;i++){
+        if(!present[i]){
+            return i;
+        }
+     }
+     return -1;
+    }
+}
+optimal:
+class Solution {
+    public int missingNumber(int[] nums) {
+        int n=nums.length;
+       int originalsum=(n*(n+1)/2);
+       int sum=0;
+       for(int i=0;i<n;i++){
+        sum+=nums[i];
+       }
+        return originalsum-sum;
+    }
+}
+4.trapping rain water
+class Solution {
+    public int trap(int[] height) {
+        int[] prefix=new int[height.length];
+        int[] suffix=new int[height.length];
+        prefix[0]=height[0];
+        suffix[height.length-1]=height[height.length-1];
+        for(int i=1;i<height.length;i++){
+            prefix[i]=Math.max(height[i],prefix[i-1]);
+        }
+        for(int i=height.length-2;i>=0;i--){
+            suffix[i]=Math.max(height[i],suffix[i+1]);
+        }
+        int waterlogged=0;
+        for(int i=0;i<height.length;i++){
+            waterlogged += Math.min(prefix[i],suffix[i])-height[i];
+        }
+        return waterlogged;
+        
+    }
+}
+
+
+
   
