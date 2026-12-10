@@ -1,6 +1,17 @@
 1.maximum subarray
   bf:
 optimal:
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int sum=nums[0];
+        int max=nums[0];
+        for(int i=1;i<nums.length;i++){
+            sum=Math.max(nums[i],sum+nums[i]);
+            max=Math.max(sum,max);       
+        }
+        return max;
+    }
+}
 3.majority element
   bf:
 class Solution {
