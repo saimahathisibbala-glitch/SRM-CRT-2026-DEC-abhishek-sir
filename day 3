@@ -37,3 +37,19 @@ class Solution {
         
     }
 }
+3.linked list reverse
+
+4.linked list middle(lc 876)
+class Solution {
+    public ListNode middleNode(ListNode head) {
+        ListNode s=head;
+        ListNode f=head;
+        while(f!=null&&f.next!=null){
+            s=s.next;
+            f=f.next.next;
+           
+        }
+        return s;
+        
+    }
+5.linked list cycle(lc 141)
