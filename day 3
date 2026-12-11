@@ -88,3 +88,42 @@ public class Solution {
         return null;        
     }
 }
+7.deleting middle number(lc 2095)
+class Solution {
+    public ListNode deleteMiddle(ListNode head) {
+        ListNode s=head;
+        ListNode f=head;
+        ListNode prev=null;
+        while(f!=null&&f.next!=null){
+            prev=s;
+            s=s.next;
+            f=f.next.next;
+        }
+        if(head.next==null){
+            return null;
+        }
+        prev.next=s.next;
+        return head;     
+    }
+}
+8.removing duplicates from sorted list (lc 83)
+class Solution {
+    public ListNode deleteDuplicates(ListNode head) {
+        if(head==null){
+            return null;
+        }
+        ListNode s=head.next;
+        ListNode prev=head;
+        while(s!=null){
+            if(s.val==prev.val){
+                s=s.next;
+                continue;
+            }
+                prev.next=s;
+                prev=s;
+                s=s.next;       
+        }
+        prev.next=null;
+        return head;           
+    }
+}
