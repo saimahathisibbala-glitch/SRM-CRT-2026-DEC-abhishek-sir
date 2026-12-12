@@ -1,1 +1,59 @@
+1.merge two sorted arrays(lc 21)
+class Solution {
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        ListNode a=list1;
+        ListNode b=list2;
+        ListNode dummy=new ListNode(-1);
+        ListNode curr=dummy;
+        while(a!=null&&b!=null){
+            if(a.val<=b.val){
+            curr.next=a;
+            a=a.next;
+            curr=curr.next;
+        }else{
+            curr.next=b;
+            b=b.next;
+            curr=curr.next;
+        }
+        }
+        if(a!=null){
+            curr.next=a;
+            a=a.next;
+            curr=curr.next;
+        }
+        if(b!=null){
+            curr.next=b;
+            b=b.next;
+            curr=curr.next;
+        }
+        return dummy.next;
+    }
+}
+2.reverse linked list ||(lc 92)
+class Solution {
+    public ListNode reverseBetween(ListNode head, int left, int right) {
+        ListNode dummy=new ListNode(0);
+        dummy.next=head;
+        ListNode leftprev=dummy;
+        ListNode curr=head;
+        for(int i=0;i<left-1;i++){
+            curr=curr.next;
+            leftprev=leftprev.next;
+        }
+        ListNode sublisthead=curr;
+        ListNode prev=null;
+        for(int i=0;i<right-left+1;i++){
+            ListNode next=curr.next;
+            curr.next=prev;
+            prev=curr;
+            curr=next;
+        }
+        leftprev.next=prev;
+        sublisthead.next=curr;
+        return dummy.next;
+        
+    }
+}
+3.delete duplicates(lc 82)
+
 
